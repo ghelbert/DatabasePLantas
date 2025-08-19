@@ -7,15 +7,17 @@ namespace Database.Controllers;
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
-
-    public HomeController(ILogger<HomeController> logger)
+    private readonly AppDbContext _context;
+    public HomeController(AppDbContext context, ILogger<HomeController> logger)
     {
         _logger = logger;
+        _context = context;
     }
 
     public IActionResult Index()
     {
-        return View();
+        var plantas = _context.Planta.ToList(); 
+        return View(plantas);
     }
 
     public IActionResult Privacy()

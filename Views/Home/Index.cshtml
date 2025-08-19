@@ -1,8 +1,78 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model List<Planta>
+@{
+    ViewData["Title"] = "Plantas Originarias del Perú";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-4">
+    <h1 class="display-4 text-center mb-4">Plantas Originarias del Perú</h1>
+
+    <!-- 🌐 Tabla: visible solo en pantallas md y mayores -->
+    <div class="d-none d-md-block">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Origen</th>
+                        <th>Especie</th>
+                        <th>Altura Máxima</th>
+                        <th>Notas</th>
+                        <th>Imagen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var planta in Model)
+                    {
+                        <tr>
+                            <td>@planta.Nombre</td>
+                            <td>@planta.Origen</td>
+                            <td>@planta.Especie</td>
+                            <td>@planta.Altura_Maxima</td>
+                            <td style="max-width: 250px;">@planta.Notas</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(planta.Imagen_Url))
+                                {
+                                    <img src="@planta.Imagen_Url" alt="@planta.Nombre" class="img-fluid" style="max-height: 100px;" />
+                                }
+                                else
+                                {
+                                    <span>No imagen</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 📱 Tarjetas: visibles solo en pantallas pequeñas -->
+    <div class="d-md-none">
+        @foreach (var planta in Model)
+        {
+            <div class="card mb-3 shadow-sm">
+                <div class="row g-0">
+                    <div class="col-4">
+                        @if (!string.IsNullOrEmpty(planta.Imagen_Url))
+                        {
+                            <img src="@planta.Imagen_Url" alt="@planta.Nombre" class="img-fluid rounded-start" />
+                        }
+                        else
+                        {
+                            <div class="p-3">No imagen</div>
+                        }
+                    </div>
+                    <div class="col-8">
+                        <div class="card-body">
+                            <h5 class="card-title">@planta.Nombre</h5>
+                            <p class="card-text mb-1"><strong>Origen:</strong> @planta.Origen</p>
+                            <p class="card-text mb-1"><strong>Especie:</strong> @planta.Especie</p>
+                            <p class="card-text mb-1"><strong>Altura Máxima:</strong> @planta.Altura_Maxima</p>
+                            <p class="card-text"><strong>Notas:</strong> @planta.Notas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
 </div>
